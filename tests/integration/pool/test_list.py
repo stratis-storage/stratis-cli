@@ -15,6 +15,7 @@
 Test 'list'.
 """
 
+from io import StringIO
 from unittest.mock import patch
 from uuid import uuid4
 from xml.etree import ElementTree
@@ -362,7 +363,8 @@ class List6TestCase(SimTestCase):
             ):
                 for options in [[], [f"--name={self._POOLNAME}"]]:
                     with self.subTest(property_name=property_name, options=options):
-                        TEST_RUNNER(self._MENU + options)
+                        with patch("sys.stdout", new=StringIO()):
+                            TEST_RUNNER(self._MENU + options)
 
     def test_dropping_dev_properties(self):
         """
@@ -390,7 +392,8 @@ class List6TestCase(SimTestCase):
             ):
                 for options in [[], [f"--name={self._POOLNAME}"]]:
                     with self.subTest(property_name=property_name, options=options):
-                        TEST_RUNNER(self._MENU + options)
+                        with patch("sys.stdout", new=StringIO()):
+                            TEST_RUNNER(self._MENU + options)
 
 
 class List7TestCase(SimTestCase):
@@ -445,4 +448,5 @@ class List7TestCase(SimTestCase):
             ):
                 for options in [[], [f"--name={self._POOLNAME}"]]:
                     with self.subTest(property_name=property_name, options=options):
-                        TEST_RUNNER(self._MENU + options)
+                        with patch("sys.stdout", new=StringIO()):
+                            TEST_RUNNER(self._MENU + options)
