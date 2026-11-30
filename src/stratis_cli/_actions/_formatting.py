@@ -102,7 +102,8 @@ def print_table(
     column_headings: tuple[str, ...],
     row_entries: list[tuple[str, ...]],
     alignment: tuple[str, ...],
-    file=sys.stdout,
+    *,
+    file: Any | None = None,
 ):
     """
     Given the column headings and the row_entries, print a table.
@@ -124,6 +125,7 @@ def print_table(
                   all(wcswidth(i) != -1 for row in rows for item in row)
                   (i.e., no items to be printed contain unprintable characters)
     """
+    file = sys.stdout if file is None else file
     column_widths = (0,) * len(column_headings)
     cell_widths = []
 
