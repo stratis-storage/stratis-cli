@@ -68,7 +68,10 @@ class FormattingTestCase1(unittest.TestCase):
             ),
         ]
         print_table(
-            self.table[0], self.table[1:], ("<", "<", "<", "<", "<", "<"), self.output
+            self.table[0],
+            self.table[1:],
+            ("<", "<", "<", "<", "<", "<"),
+            file=self.output,
         )
 
     def test_contains_equally_long_rows(self):

@@ -102,6 +102,7 @@ def print_table(
     column_headings: tuple[str, ...],
     row_entries: list[tuple[str, ...]],
     alignment: tuple[str, ...],
+    *,
     file: Any | None = None,
 ):
     """
