@@ -1,3 +1,18 @@
+stratis-cli 3.10.0
+==================
+Required stratisd version: 3.10.0
+
+Recommended development environment: Fedora 44
+
+- Restart 3.10.0:
+  https://github.com/stratis-storage/stratis-cli/pull/1312
+
+- Tidies and Maintenance:
+  https://github.com/stratis-storage/stratis-cli/pull/1316
+  https://github.com/stratis-storage/stratis-cli/pull/1315
+  https://github.com/stratis-storage/stratis-cli/pull/1314
+
+
 stratis-cli 3.9.3
 =================
 Required stratisd version: 3.9.2
