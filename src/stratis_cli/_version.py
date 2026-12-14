@@ -19,3 +19,17 @@ Version information.
 
 __version_info__ = (3, 10, 0)
 __version__ = ".".join(str(x) for x in __version_info__)
+
+# This version of stratisd supports every D-Bus call that this version of
+# stratis-cli may make.
+__sufficient_stratisd_version_info__ = (3, 10, 0)
+__sufficient_stratisd_version__ = ".".join(
+    str(x) for x in __sufficient_stratisd_version_info__
+)
+
+# This version of stratisd supports all the D-Bus interfaces that this version of
+# stratis-cli may use for D-Bus calls.
+__minimum_stratisd_version_info__ = (3, 10, 0)
+__minimum_stratisd_version__ = ".".join(
+    str(x) for x in __minimum_stratisd_version_info__
+)
