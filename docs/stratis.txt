@@ -29,6 +29,12 @@ GLOBAL OPTIONS
 	Show stratis-cli version.
 --help, -h::
 	Show help on command.
+--allow-minimum-stratisd-version::
+	(For debugging.) Allow sending commands even if the version of the daemon
+	that is running is lower than the one that will allow all commands to be
+	executed. The minimum stratisd version is the one that implements the
+	D-Bus interfaces that this version of stratis-cli is able to communicate
+	with.
 --propagate::
 	(For debugging.) Allow exceptions raised during execution to propagate.
 --unhyphenated-uuids::

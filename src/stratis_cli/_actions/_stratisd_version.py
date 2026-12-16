@@ -15,6 +15,8 @@
 Check version of stratisd
 """
 
+import argparse
+
 from packaging.specifiers import SpecifierSet
 from packaging.version import Version
 
@@ -22,12 +24,13 @@ from .._errors import StratisCliStratisdVersionError
 from ._connection import get_object
 from ._constants import (
     MAXIMUM_STRATISD_VERSION,
+    MINIMUM_STRATISD_VERSION,
     SUFFICIENT_STRATISD_VERSION,
     TOP_OBJECT,
 )
 
 
-def check_stratisd_version():
+def check_stratisd_version(namespace: argparse.Namespace):
     """
     Checks that the version of stratisd that is running is compatible with
     this version of the CLI.
@@ -36,12 +39,18 @@ def check_stratisd_version():
     """
     from ._data import Manager0  # noqa: PLC0415
 
-    version_spec = SpecifierSet(f">={SUFFICIENT_STRATISD_VERSION}") & SpecifierSet(
+    required_stratisd_version = (
+        MINIMUM_STRATISD_VERSION
+        if namespace.allow_minimum_stratisd_version
+        else SUFFICIENT_STRATISD_VERSION
+    )
+
+    version_spec = SpecifierSet(f">={required_stratisd_version}") & SpecifierSet(
         f"<{MAXIMUM_STRATISD_VERSION}"
     )
     version = Manager0.Properties.Version.Get(get_object(TOP_OBJECT))
 
     if Version(version) not in version_spec:
         raise StratisCliStratisdVersionError(
-            version, SUFFICIENT_STRATISD_VERSION, MAXIMUM_STRATISD_VERSION
+            version, required_stratisd_version, MAXIMUM_STRATISD_VERSION
         )
