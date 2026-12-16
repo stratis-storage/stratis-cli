@@ -20,7 +20,11 @@ from packaging.version import Version
 
 from .._errors import StratisCliStratisdVersionError
 from ._connection import get_object
-from ._constants import MAXIMUM_STRATISD_VERSION, MINIMUM_STRATISD_VERSION, TOP_OBJECT
+from ._constants import (
+    MAXIMUM_STRATISD_VERSION,
+    SUFFICIENT_STRATISD_VERSION,
+    TOP_OBJECT,
+)
 
 
 def check_stratisd_version():
@@ -32,12 +36,12 @@ def check_stratisd_version():
     """
     from ._data import Manager0  # noqa: PLC0415
 
-    version_spec = SpecifierSet(f">={MINIMUM_STRATISD_VERSION}") & SpecifierSet(
+    version_spec = SpecifierSet(f">={SUFFICIENT_STRATISD_VERSION}") & SpecifierSet(
         f"<{MAXIMUM_STRATISD_VERSION}"
     )
     version = Manager0.Properties.Version.Get(get_object(TOP_OBJECT))
 
     if Version(version) not in version_spec:
         raise StratisCliStratisdVersionError(
-            version, MINIMUM_STRATISD_VERSION, MAXIMUM_STRATISD_VERSION
+            version, SUFFICIENT_STRATISD_VERSION, MAXIMUM_STRATISD_VERSION
         )

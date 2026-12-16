@@ -17,7 +17,7 @@ General constants.
 
 from packaging.version import Version
 
-from .._version import __sufficient_stratisd_version__
+from .._version import __minimum_stratisd_version__, __sufficient_stratisd_version__
 
 SERVICE = "org.storage.stratis3"
 TOP_OBJECT = "/org/storage/stratis3"
@@ -25,8 +25,9 @@ TOP_OBJECT = "/org/storage/stratis3"
 SECTOR_SIZE = 512
 
 MAXIMUM_STRATISD_VERSION = "4.0.0"
-MINIMUM_STRATISD_VERSION = __sufficient_stratisd_version__
-assert Version(MINIMUM_STRATISD_VERSION) < Version(MAXIMUM_STRATISD_VERSION)
+SUFFICIENT_STRATISD_VERSION = __sufficient_stratisd_version__
+MINIMUM_STRATISD_VERSION = __minimum_stratisd_version__
+assert Version(SUFFICIENT_STRATISD_VERSION) < Version(MAXIMUM_STRATISD_VERSION)
 
 REVISION = f"r{MINIMUM_STRATISD_VERSION.split('.')[1]}"
 
