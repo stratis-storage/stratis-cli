@@ -143,9 +143,9 @@ def add_subcommand(subparser, cmd):
         if func is None:
             return print_help(parser)
 
-        def wrapped_func(*args):
+        def wrapped_func(namespace: argparse.Namespace):
             check_stratisd_version()
-            func(*args)
+            func(namespace)
 
         return wrapped_func
 
