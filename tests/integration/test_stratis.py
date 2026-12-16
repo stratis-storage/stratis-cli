@@ -87,6 +87,41 @@ class StratisdVersionTestCase(SimTestCase):
         ):
             self.check_error(StratisCliStratisdVersionError, command_line, _ERROR)
 
+    def test_minimum_stratisd_version(self):
+        """
+        Verify that a version of stratisd that is at least the minimum
+        version but less than the sufficient version is accepted when the
+        --allow-minimum-stratisd-version flag is passed, and rejected when
+        it is not.
+        """
+        from stratis_cli._actions import _data  # noqa: PLC0415
+
+        with (
+            patch(
+                "stratis_cli._actions._stratisd_version.MINIMUM_STRATISD_VERSION",
+                "3.9.0",
+            ),
+            patch(
+                "stratis_cli._actions._stratisd_version.SUFFICIENT_STRATISD_VERSION",
+                "3.9.2",
+            ),
+            patch.object(
+                _data.Manager0.Properties.Version, "Get", return_value="3.9.1"
+            ),
+        ):
+            with self.subTest(allowed=True):
+                command_line = [
+                    "--propagate",
+                    "--allow-minimum-stratisd-version",
+                    "daemon",
+                    "version",
+                ]
+                RUNNER(command_line)
+
+            with self.subTest(allowed=False):
+                command_line = ["--propagate", "daemon", "version"]
+                self.check_error(StratisCliStratisdVersionError, command_line, _ERROR)
+
 
 class TestTimeoutErrorResponse(SimTestCase):
     """
