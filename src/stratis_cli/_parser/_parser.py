@@ -143,9 +143,9 @@ def add_subcommand(subparser, cmd):
         if func is None:
             return print_help(parser)
 
-        def wrapped_func(*args):
-            check_stratisd_version()
-            func(*args)
+        def wrapped_func(namespace: argparse.Namespace):
+            check_stratisd_version(namespace)
+            func(namespace)
 
         return wrapped_func
 
@@ -234,6 +234,19 @@ GEN_ARGS = [
     (
         "--unhyphenated-uuids",
         {"action": "store_true", "help": "Display UUIDs in unhyphenated format"},
+    ),
+    (
+        "--allow-minimum-stratisd-version",
+        {
+            "action": "store_true",
+            "help": (
+                "Allow sending commands to the daemon even if the version of the "
+                "daemon that is running is lower than the version that is "
+                "sufficient to support every stratis command, so long as the "
+                "version is high enough that the D-Bus messages stratis sends "
+                "will be recognized."
+            ),
+        },
     ),
 ]
 
