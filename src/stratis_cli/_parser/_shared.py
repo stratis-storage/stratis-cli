@@ -18,7 +18,7 @@ Shared parser operations.
 import argparse
 import copy
 import re
-from typing import assert_never
+from typing import Any
 from uuid import UUID
 
 from justbytes import B, GiB, KiB, MiB, PiB, Range, TiB
@@ -42,7 +42,9 @@ _SIZE_SPECIFICATION = (
 )
 
 
-def _unit_map(unit_specifier):
+# TODO: return type should be justbytes.Unit, but justbytes does not
+# publicly export that type.
+def _unit_map(unit_specifier: str) -> Any:
     """
     A simple function that maps a unit_specifier string
     call to a justbytes unit designation.
@@ -63,10 +65,10 @@ def _unit_map(unit_specifier):
         return TiB
     if unit_specifier == "PiB":
         return PiB
-    assert_never(unit_specifier)
+    raise AssertionError("Regular expression _RANGE_RE only allows these strings")
 
 
-def parse_range(values):
+def parse_range(values: str) -> Range:
     """
     Parse a range value.
 
@@ -94,7 +96,13 @@ class RejectAction(argparse.Action):
     Just reject any use of the option.
     """
 
-    def __call__(self, parser, namespace, values, option_string=None):
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: str | None = None,
+    ) -> None:
         raise argparse.ArgumentError(
             self, f"Option {option_string} can not be assigned to or set."
         )
@@ -105,12 +113,18 @@ class DefaultAction(argparse.Action):
     Detect if the default value was set.
     """
 
-    def __call__(self, parser, namespace, values, option_string=None):
+    def __call__(
+        self,
+        parser: argparse.ArgumentParser,
+        namespace: argparse.Namespace,
+        values: Any,
+        option_string: str | None = None,
+    ) -> None:
         setattr(namespace, self.dest, values)
         setattr(namespace, self.dest + "_default", False)
 
 
-def ensure_nat(arg):
+def ensure_nat(arg: str) -> int:
     """
     Raise error if argument is not an natural number.
     """
@@ -131,7 +145,9 @@ class MoveNotice:
     Constructs a move notice, for printing.
     """
 
-    def __init__(self, name, deprecated, preferred, version_completed):
+    def __init__(
+        self, name: str, deprecated: str, preferred: str, version_completed: str
+    ) -> None:
         """
         Initializer.
 
@@ -145,7 +161,7 @@ class MoveNotice:
         self.preferred = preferred
         self.version_completed = version_completed
 
-    def __str__(self):
+    def __str__(self) -> str:
         return (
             f'MOVE NOTICE: The "{self.name}" subcommand can also be found '
             f'under the "{self.preferred}" subcommand. The '
@@ -155,12 +171,14 @@ class MoveNotice:
         )
 
 
-UUID_OR_NAME = [
+OptionSpec = list[tuple[str, dict[str, Any]]]
+
+UUID_OR_NAME: OptionSpec = [
     ("--name", {"help": "name"}),
     ("--uuid", {"type": UUID, "help": "UUID"}),
 ]
 
-KEYFILE_PATH_OR_STDIN = [
+KEYFILE_PATH_OR_STDIN: OptionSpec = [
     ("--keyfile-path", {"help": "Path to a key file containing a key"}),
     (
         "--capture-key",
@@ -173,7 +191,7 @@ KEYFILE_PATH_OR_STDIN = [
     ),
 ]
 
-TRUST_URL_OR_THUMBPRINT = [
+TRUST_URL_OR_THUMBPRINT: OptionSpec = [
     (
         "--trust-url",
         {
@@ -190,20 +208,22 @@ class ClevisEncryptionOptions:
     Gathers and verifies encryption options.
     """
 
-    def __init__(self, namespace):
+    def __init__(self, namespace: argparse.Namespace) -> None:
         self.clevis = copy.copy(namespace.clevis)
-        del namespace.clevis
+        del namespace.clevis  # pyright: ignore [reportAttributeAccessIssue]
 
         self.thumbprint = copy.copy(namespace.thumbprint)
-        del namespace.thumbprint
+        del namespace.thumbprint  # pyright: ignore [reportAttributeAccessIssue]
 
         self.tang_url = copy.copy(namespace.tang_url)
-        del namespace.tang_url
+        del namespace.tang_url  # pyright: ignore [reportAttributeAccessIssue]
 
         self.trust_url = copy.copy(namespace.trust_url)
-        del namespace.trust_url
+        del namespace.trust_url  # pyright: ignore [reportAttributeAccessIssue]
 
-    def verify(self, namespace, parser):
+    def verify(
+        self, namespace: argparse.Namespace, parser: argparse.ArgumentParser
+    ) -> None:
         """
         Do supplementary parsing of conditional arguments.
         """
@@ -254,7 +274,7 @@ class ClevisEncryptionOptions:
         )
 
 
-CLEVIS_AND_KERNEL = [
+CLEVIS_AND_KERNEL: OptionSpec = [
     ("--key-desc", {"help": ("Key description of key in kernel keyring")}),
     (
         "--clevis",
@@ -270,7 +290,7 @@ CLEVIS_AND_KERNEL = [
     ),
 ]
 
-IN_PLACE = [
+IN_PLACE: OptionSpec = [
     (
         "--in-place",
         {
